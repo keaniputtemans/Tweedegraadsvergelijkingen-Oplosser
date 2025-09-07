@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>Tweedegraadsvergelijkingen Oplosser</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+    }
+    .equation {
+      font-size: 2em;
+      margin-top: 20px;
+    }
+    .highlight {
+      display: inline-block;
+      min-width: 40px;
+      text-align: center;
+      border: 2px solid #333;
+      border-radius: 6px;
+      padding: 4px 8px;
+      margin: 0 3px;
+      background: #f9f9f9;
+      font-weight: bold;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+    .solution {
+      margin-top: 20px;
+      font-weight: bold;
+      color: darkblue;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎰 Tweedegraadsvergelijkingen Oplosser 🎰</h1>
+
+  <div class="equation">
+    <span class="highlight" id="a">a</span>x² +
+    <span class="highlight" id="b">b</span>x +
+    <span class="highlight" id="c">c</span> = 0
+  </div>
+
+  <button onclick="spin()">Genereer vergelijking</button>
+  <button onclick="showSolution()" id="solutionBtn" style="display:none;">Toon oplossing</button>
+
+  <div class="solution" id="solution"></div>
+
+  <script>
+    let currentA, currentB, currentC;
+
+    function spin() {
+      let a = Math.floor(Math.random() * 9) + 1; // a ≠ 0
+      let b = Math.floor(Math.random() * 10);
+      let c = Math.floor(Math.random() * 10);
+
+      currentA = a;
+      currentB = b;
+      currentC = c;
+
+      document.getElementById("a").textContent = a;
+      document.getElementById("b").textContent = b;
+      document.getElementById("c").textContent = c;
+
+      document.getElementById("solution").textContent = "";
+      document.getElementById("solutionBtn").style.display = "inline-block";
+    }
+
+    function showSolution() {
+      let a = currentA, b = currentB, c = currentC;
+      let D = b*b - 4*a*c;
+      let solutionText = "";
+
+      if (D < 0) {
+        solutionText = "Geen reële oplossingen.";
+      } else if (D === 0) {
+        let x = -b / (2*a);
+        solutionText = `Dubbele oplossing: x = ${x.toFixed(2)}`;
+      } else {
+        let x1 = (-b + Math.sqrt(D)) / (2*a);
+        let x2 = (-b - Math.sqrt(D)) / (2*a);
+        solutionText = `Oplossingen: x₁ = ${x1.toFixed(2)}, x₂ = ${x2.toFixed(2)}`;
+      }
+
+      document.getElementById("solution").textContent = solutionText;
+      document.getElementById("solutionBtn").style.display = "none";
+    }
+  </script>
+</body>
+</html>
+
